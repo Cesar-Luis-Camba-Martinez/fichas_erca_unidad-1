@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Fichas de Trabajo – Unidad 1 ERCA</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Times New Roman',serif; font-size:11pt; background:#e8e8e8; color:#1a1a1a; }
+
+  .page { background:#fff; width:900px; margin:30px auto; padding:38px 48px; box-shadow:0 2px 12px rgba(0,0,0,0.18); page-break-after:always; }
+  .page:last-child { page-break-after:auto; }
+
+  /* ENCABEZADO FICHA */
+  .enc-table { width:100%; border-collapse:collapse; margin-bottom:14px; }
+  .enc-table td { border:1.5px solid #1a1a1a; padding:5px 9px; vertical-align:middle; }
+  .enc-logo { width:70px; text-align:center; font-size:24px; }
+  .enc-center { text-align:center; font-weight:bold; font-size:11.5pt; line-height:1.6; }
+  .enc-right { width:130px; text-align:center; font-size:9.5pt; font-weight:bold; }
+
+  /* COLORES POR FASE */
+  .fase-E { background:#c0392b; }
+  .fase-R { background:#d68910; }
+  .fase-C { background:#1f618d; }
+  .fase-A { background:#1e8449; }
+
+  .ficha-titulo { color:#fff; font-size:13pt; font-weight:bold; text-align:center; padding:10px 14px;
+    text-transform:uppercase; letter-spacing:.8px; margin-bottom:14px; }
+  .semana-badge { font-size:10pt; font-style:italic; font-weight:normal; }
+
+  /* DATOS ALUMNO */
+  .datos-alumno { width:100%; border-collapse:collapse; margin-bottom:14px; font-size:10.5pt; }
+  .datos-alumno td { border:1px solid #888; padding:5px 9px; }
+  .datos-alumno .lbl { background:#f0f0f0; font-weight:bold; width:22%; }
+  .linea-resp { border-bottom:1.5px solid #333; min-width:160px; display:inline-block; }
+
+  /* INSTRUCCIONES */
+  .instrucciones { border-left:4px solid #555; background:#fafafa; padding:8px 12px;
+    font-size:10pt; margin-bottom:14px; line-height:1.6; }
+
+  /* ACTIVIDADES */
+  .act-num { font-weight:bold; font-size:11pt; margin:14px 0 6px 0; }
+  .actividad { margin-bottom:16px; }
+
+  /* TABLA IGUALDADES */
+  table.ejerc { width:100%; border-collapse:collapse; font-size:10.5pt; margin:8px 0; }
+  table.ejerc th { background:#ececec; padding:6px 8px; border:1px solid #aaa; text-align:center; }
+  table.ejerc td { border:1px solid #aaa; padding:7px 10px; vertical-align:middle; }
+  .check-box { width:70px; text-align:center; }
+  .razon-col { width:200px; }
+
+  /* LÍNEAS EN BLANCO */
+  .linea { border-bottom:1.2px solid #999; margin:8px 0; height:24px; display:block; }
+  .linea-corta { border-bottom:1.2px solid #999; margin:8px 0; height:24px; display:inline-block; width:180px; }
+
+  /* RECUADROS */
+  .recuadro { border:1.2px solid #999; min-height:55px; border-radius:3px; padding:8px; margin:8px 0; font-size:10pt; }
+  .recuadro-eq { border:1.5px dashed #555; min-height:45px; border-radius:3px; padding:8px;
+    margin:8px 0; font-size:13pt; text-align:center; font-family:monospace; }
+
+  /* TABLA PARTES ECUACIÓN */
+  table.partes { width:100%; border-collapse:collapse; font-size:10pt; }
+  table.partes th { background:#dce6f1; padding:6px 8px; border:1px solid #aaa; }
+  table.partes td { border:1px solid #aaa; padding:7px 10px; min-height:32px; }
+
+  /* PASOS MODELACIÓN */
+  .paso-box { border:1.2px solid #aaa; border-radius:4px; padding:10px 14px; margin:8px 0; }
+  .paso-titulo { font-weight:bold; font-size:10.5pt; margin-bottom:4px; }
+
+  /* AUTOEVALUACIÓN */
+  .autoe-table { width:100%; border-collapse:collapse; font-size:10pt; margin-top:14px; }
+  .autoe-table th { background:#f0f0f0; border:1px solid #aaa; padding:6px; text-align:center; }
+  .autoe-table td { border:1px solid #aaa; padding:7px 10px; }
+  .emoji-opt { font-size:16pt; text-align:center; }
+
+  /* FIRMA */
+  .firma-fila { display:flex; gap:30px; margin-top:28px; }
+  .firma-box { flex:1; text-align:center; border-top:1.2px solid #333; padding-top:5px; font-size:10pt; }
+
+  /* SLOGAN */
+  .slogan { text-align:center; font-style:italic; font-weight:bold; font-size:9.5pt;
+    border-top:2px solid #555; padding-top:6px; margin-top:14px; color:#333; }
+
+  /* PUNTAJE */
+  .puntaje-box { float:right; border:1.5px solid #333; padding:6px 14px; text-align:center;
+    font-size:10pt; font-weight:bold; border-radius:4px; margin-bottom:4px; }
+
+  @media print {
+    body { background:#fff; }
+    .page { box-shadow:none; margin:0; padding:28px 36px; width:100%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!--  FICHA 1 – SEMANA 1 – FASE APLICACIÓN: IGUALDADES           -->
+<!-- ============================================================ -->
+<div class="page">
+  <table class="enc-table">
+    <tr>
+      <td class="enc-logo" rowspan="2">🏫</td>
+      <td class="enc-center">MINISTERIO DE EDUCACIÓN DEL ECUADOR<br/>FICHA DE TRABAJO – CICLO ERCA<br/>Área: Matemática · 8.° E.G.B.</td>
+      <td class="enc-right">Año lectivo<br/>2025 – 2026</td>
+    </tr>
+  </table>
+
+  <div class="puntaje-box">Puntaje: _____ / 10</div>
+  <div class="ficha-titulo fase-E">
+    FICHA N.° 1 · FASE: APLICACIÓN<br/>
+    <span class="semana-badge">Semana 1 · Tema: Introducción a las Ecuaciones · Concepto de Igualdad</span>
+  </div>
+
+  <table class="datos-alumno">
+    <tr>
+      <td class="lbl">Nombre:</td><td colspan="3"><span class="linea-resp" style="width:350px;"></span></td>
+    </tr>
+    <tr>
+      <td class="lbl">Fecha:</td><td><span class="linea-resp" style="width:150px;"></span></td>
+      <td class="lbl">Paralelo:</td><td><span class="linea-resp" style="width:80px;"></span></td>
+    </tr>
+  </table>
+
+  <div class="instrucciones">
+    <strong>Instrucciones generales:</strong> Lee con atención cada actividad antes de responder. Trabaja de forma individual. Recuerda que <em>una igualdad es verdadera cuando ambos miembros representan el mismo valor.</em>
+  </div>
+
+  <!-- ACTIVIDAD 1 -->
+  <div class="actividad">
+    <div class="act-num">Actividad 1 (5 puntos) — Verificación de igualdades</div>
+    <p style="font-size:10.5pt; margin-bottom:8px;">Analiza cada igualdad. Marca con una ✔ si es <strong>Verdadera</strong> o con una ✘ si es <strong>Falsa</strong>. Luego escribe la razón de tu respuesta.</p>
+    <table class="ejerc">
+      <thead>
+        <tr>
+          <th style="width:40px;">#</th>
+          <th>Igualdad</th>
+          <th class="check-box">Verdadera</th>
+          <th class="check-box">Falsa</th>
+          <th class="razon-col">Razón (¿por qué?)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="text-align:center;">1</td>
+          <td style="font-size:12pt; font-family:monospace;">3 + 4 = 7</td>
+          <td class="check-box">☐</td>
+          <td class="check-box">☐</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td style="text-align:center;">2</td>
+          <td style="font-size:12pt; font-family:monospace;">10 − 3 = 8</td>
+          <td class="check-box">☐</td>
+          <td class="check-box">☐</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td style="text-align:center;">3</td>
+          <td style="font-size:12pt; font-family:monospace;">2 × 5 = 4 + 6</td>
+          <td class="check-box">☐</td>
+          <td class="check-box">☐</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td style="text-align:center;">4</td>
+          <td style="font-size:12pt; font-family:monospace;">18 ÷ 3 = 7 − 1</td>
+          <td class="check-box">☐</td>
+          <td class="check-box">☐</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td style="text-align:center;">5</td>
+          <td style="font-size:12pt; font-family:monospace;">15 = 9 + 5</td>
+          <td class="check-box">☐</td>
+          <td class="check-box">☐</td>
+          <td></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ACTIVIDAD 2 -->
+  <div class="actividad">
+    <div class="act-num">Actividad 2 (5 puntos) — Situaciones de igualdad en la vida cotidiana</div>
+    <p style="font-size:10.5pt; margin-bottom:8px;">Escribe <strong>2 ejemplos propios</strong> de situaciones de la vida diaria en las que se observe una relación de <em>igualdad o equilibrio</em>. Luego exprésalas como una igualdad numérica.</p>
+
+    <p style="font-weight:bold; margin:8px 0 4px 0;">Ejemplo 1:</p>
+    <div class="recuadro">Situación: ____________________________________________________________<br/><br/>Igualdad numérica: ___________________________ = ___________________________</div>
+
+    <p style="font-weight:bold; margin:8px 0 4px 0;">Ejemplo 2:</p>
+    <div class="recuadro">Situación: ____________________________________________________________<br/><br/>Igualdad numérica: ___________________________ = ___________________________</div>
+  </div>
+
+  <!-- REFLEXIÓN BREVE -->
+  <div class="actividad">
+    <div class="act-num">Reflexión final</div>
+    <p style="font-size:10.5pt; margin-bottom:6px;">¿En qué se parece una igualdad matemática a una balanza en equilibrio? Escribe tu respuesta con tus propias palabras.</p>
+    <span class="linea"></span>
+    <span class="linea"></span>
+    <span class="linea"></span>
+  </div>
+
+  <div class="slogan">"CAMINEMOS JUNTOS A LA EXCELENCIA"</div>
+</div>
+
+
+<!-- ============================================================ -->
+<!--  FICHA 2 – SEMANA 2 – FASE APLICACIÓN: EXPRESIONES ALGEBRAICAS -->
+<!-- ============================================================ -->
+<div class="page">
+  <table class="enc-table">
+    <tr>
+      <td class="enc-logo" rowspan="2">🏫</td>
+      <td class="enc-center">MINISTERIO DE EDUCACIÓN DEL ECUADOR<br/>FICHA DE TRABAJO – CICLO ERCA<br/>Área: Matemática · 8.° E.G.B.</td>
+      <td class="enc-right">Año lectivo<br/>2025 – 2026</td>
+    </tr>
+  </table>
+
+  <div class="puntaje-box">Puntaje: _____ / 10</div>
+  <div class="ficha-titulo fase-R">
+    FICHA N.° 2 · FASE: APLICACIÓN<br/>
+    <span class="semana-badge">Semana 2 · Tema: Variables y Expresiones Algebraicas</span>
+  </div>
+
+  <table class="datos-alumno">
+    <tr><td class="lbl">Nombre:</td><td colspan="3"><span class="linea-resp" style="width:350px;"></span></td></tr>
+    <tr>
+      <td class="lbl">Fecha:</td><td><span class="linea-resp" style="width:150px;"></span></td>
+      <td class="lbl">Paralelo:</td><td><span class="linea-resp" style="width:80px;"></span></td>
+    </tr>
+  </table>
+
+  <div class="instrucciones">
+    <strong>Instrucciones generales:</strong> Trabaja en parejas. Recuerda que una <em>variable</em> es una letra que representa un valor desconocido, y una <em>expresión algebraica</em> combina números, variables y operaciones (ej.: 2x + 3).
+  </div>
+
+  <!-- ACTIVIDAD 1 -->
+  <div class="actividad">
+    <div class="act-num">Actividad 1 (6 puntos) — Traducción al lenguaje algebraico</div>
+    <p style="font-size:10.5pt; margin-bottom:8px;">Traduce cada enunciado verbal a una expresión algebraica usando la variable <strong><em>x</em></strong>.</p>
+    <table class="ejerc">
+      <thead>
+        <tr>
+          <th style="width:40px;">#</th>
+          <th>Enunciado verbal</th>
+          <th>Expresión algebraica</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="text-align:center;">1</td>
+          <td>Un número aumentado en 7</td>
+          <td style="font-size:13pt; font-family:monospace;"></td>
+        </tr>
+        <tr>
+          <td style="text-align:center;">2</td>
+          <td>Un número disminuido en 5</td>
+          <td style="font-size:13pt; font-family:monospace;"></td>
+        </tr>
+        <tr>
+          <td style="text-align:center;">3</td>
+          <td>El triple de un número</td>
+          <td style="font-size:13pt; font-family:monospace;"></td>
+        </tr>
+        <tr>
+          <td style="td style=text-align:center;">4</td>
+          <td>El doble de un número más 4</td>
+          <td style="font-size:13pt; font-family:monospace;"></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ACTIVIDAD 2 -->
+  <div class="actividad">
+    <div class="act-num">Actividad 2 (2 puntos) — Creación propia (trabajo en parejas)</div>
+    <p style="font-size:10.5pt; margin-bottom:8px;">Escribe <strong>un enunciado verbal propio</strong> y pásaselo a tu compañero/a para que él/ella lo traduzca a expresión algebraica. Luego intercambien y verifiquen la respuesta del otro.</p>
+
+    <p style="font-weight:bold; margin-top:10px;">Mi enunciado (lo escribo yo):</p>
+    <span class="linea"></span>
+    <span class="linea"></span>
+
+    <p style="font-weight:bold; margin-top:10px;">Expresión algebraica que escribió mi compañero/a:</p>
+    <div class="recuadro-eq"></div>
+
+    <p style="font-weight:bold; margin-top:8px;">¿La respuesta de mi compañero/a es correcta? ☐ Sí &nbsp;&nbsp; ☐ No</p>
+    <p style="font-size:10pt; margin-top:4px;">Justificación: <span class="linea-resp" style="width:360px;"></span></p>
+  </div>
+
+  <!-- ACTIVIDAD 3 -->
+  <div class="actividad">
+    <div class="act-num">Actividad 3 (2 puntos) — Diferencia entre número y variable</div>
+    <p style="font-size:10.5pt; margin-bottom:6px;">Completa con tus propias palabras:</p>
+    <p style="margin-bottom:4px;">Un <strong>número</strong> en una expresión algebraica representa: <span class="linea"></span></p>
+    <p style="margin-bottom:4px;">Una <strong>variable</strong> (letra) en una expresión algebraica representa: <span class="linea"></span></p>
+    <p style="margin-top:8px;">Escribe un ejemplo de expresión algebraica con 2 variables distintas: <span class="linea-resp" style="width:180px;"></span></p>
+  </div>
+
+  <div class="slogan">"CAMINEMOS JUNTOS A LA EXCELENCIA"</div>
+</div>
+
+
+<!-- ============================================================ -->
+<!--  FICHA 3 – SEMANA 3 – FASE APLICACIÓN: PARTES DE LA ECUACIÓN -->
+<!-- ============================================================ -->
+<div class="page">
+  <table class="enc-table">
+    <tr>
+      <td class="enc-logo" rowspan="2">🏫</td>
+      <td class="enc-center">MINISTERIO DE EDUCACIÓN DEL ECUADOR<br/>FICHA DE TRABAJO – CICLO ERCA<br/>Área: Matemática · 8.° E.G.B.</td>
+      <td class="enc-right">Año lectivo<br/>2025 – 2026</td>
+    </tr>
+  </table>
+
+  <div class="puntaje-box">Puntaje: _____ / 10</div>
+  <div class="ficha-titulo fase-C">
+    FICHA N.° 3 · FASE: APLICACIÓN<br/>
+    <span class="semana-badge">Semana 3 · Tema: Ecuaciones de Primer Grado — Partes y Estructura</span>
+  </div>
+
+  <table class="datos-alumno">
+    <tr><td class="lbl">Nombre:</td><td colspan="3"><span class="linea-resp" style="width:350px;"></span></td></tr>
+    <tr>
+      <td class="lbl">Fecha:</td><td><span class="linea-resp" style="width:150px;"></span></td>
+      <td class="lbl">Paralelo:</td><td><span class="linea-resp" style="width:80px;"></span></td>
+    </tr>
+  </table>
+
+  <div class="instrucciones">
+    <strong>Recuerda:</strong> Una ecuación de primer grado tiene la forma general <strong>ax + b = c</strong>. Sus partes son: <em>incógnita</em> (x), <em>coeficiente</em> (número que multiplica a x), <em>término independiente</em> (número sin variable), <em>miembro izquierdo</em> (lo que está a la izquierda del "=") y <em>miembro derecho</em> (lo que está a la derecha del "=").
+  </div>
+
+  <!-- ACTIVIDAD 1 -->
+  <div class="actividad">
+    <div class="act-num">Actividad 1 (6 puntos) — Identificación de las partes de la ecuación</div>
+    <p style="font-size:10.5pt; margin-bottom:8px;">Para cada ecuación, identifica y escribe sus partes en la tabla.</p>
+    <table class="partes">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Ecuación</th>
+          <th>Incógnita</th>
+          <th>Coeficiente</th>
+          <th>Término independiente</th>
+          <th>Miembro izquierdo</th>
+          <th>Miembro derecho</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="text-align:center;">1</td>
+          <td style="font-size:13pt; font-family:monospace; text-align:center;">x + 4 = 9</td>
+          <td></td><td></td><td></td><td></td><td></td>
+        </tr>
+        <tr>
+          <td style="text-align:center;">2</td>
+          <td style="font-size:13pt; font-family:monospace; text-align:center;">3x = 12</td>
+          <td></td><td></td><td></td><td></td><td></td>
+        </tr>
+        <tr>
+          <td style="text-align:center;">3</td>
+          <td style="font-size:13pt; font-family:monospace; text-align:center;">2x − 1 = 7</td>
+          <td></td><td></td><td></td><td></td><td></td>
+        </tr>
+        <tr>
+          <td style="text-align:center;">4</td>
+          <td style="font-size:13pt; font-family:monospace; text-align:center;">x − 5 = 10</td>
+          <td></td><td></td><td></td><td></td><td></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ACTIVIDAD 2 -->
+  <div class="actividad">
+    <div class="act-num">Actividad 2 (4 puntos) — Planteamiento de ecuación a partir de un problema</div>
+    <p style="font-size:10.5pt; margin-bottom:8px;">Lee el siguiente problema y responde:</p>
+    <div class="recuadro" style="background:#f9f9f9; border-color:#555;">
+      <em>"Ana tiene cierta cantidad de lápices. Si le regalan 6 más, tendrá 15 lápices en total. ¿Cuántos lápices tenía Ana al inicio?"</em>
+    </div>
+
+    <p style="font-weight:bold; margin-top:10px;">a) ¿Cuál es la incógnita? (¿qué se desconoce?)</p>
+    <span class="linea"></span>
+
+    <p style="font-weight:bold; margin-top:8px;">b) Escribe la ecuación que representa el problema:</p>
+    <div class="recuadro-eq">_____________________ = _____________________</div>
+
+    <p style="font-weight:bold; margin-top:8px;">c) Señala con flechas y etiquetas las partes de tu ecuación (incógnita, coeficiente, término independiente, miembros) dibujándola aquí:</p>
+    <div class="recuadro" style="min-height:70px; font-size:13pt; text-align:center; padding-top:20px;"></div>
+  </div>
+
+  <div class="slogan">"CAMINEMOS JUNTOS A LA EXCELENCIA"</div>
+</div>
+
+
+<!-- ============================================================ -->
+<!--  FICHA 4 – SEMANA 4 – FASE APLICACIÓN: RESOLUCIÓN DE ECUACIONES -->
+<!-- ============================================================ -->
+<div class="page">
+  <table class="enc-table">
+    <tr>
+      <td class="enc-logo" rowspan="2">🏫</td>
+      <td class="enc-center">MINISTERIO DE EDUCACIÓN DEL ECUADOR<br/>FICHA DE TRABAJO – CICLO ERCA<br/>Área: Matemática · 8.° E.G.B.</td>
+      <td class="enc-right">Año lectivo<br/>2025 – 2026</td>
+    </tr>
+  </table>
+
+  <div class="puntaje-box">Puntaje: _____ / 10</div>
+  <div class="ficha-titulo fase-A">
+    FICHA N.° 4 · FASE: APLICACIÓN<br/>
+    <span class="semana-badge">Semana 4 · Tema: Resolución Básica de Ecuaciones (Principio de Equivalencia)</span>
+  </div>
+
+  <table class="datos-alumno">
+    <tr><td class="lbl">Nombre:</td><td colspan="3"><span class="linea-resp" style="width:350px;"></span></td></tr>
+    <tr>
+      <td class="lbl">Fecha:</td><td><span class="linea-resp" style="width:150px;"></span></td>
+      <td class="lbl">Paralelo:</td><td><span class="linea-resp" style="width:80px;"></span></td>
+    </tr>
+  </table>
+
+  <div class="instrucciones">
+    <strong>Recuerda los pasos:</strong><br/>
+    1. Identifica la operación que acompaña a la incógnita.<br/>
+    2. Aplica la <strong>operación inversa</strong> en <strong>ambos miembros</strong> (principio de equivalencia).<br/>
+    3. Escribe el valor de la incógnita.<br/>
+    4. <strong>Verifica</strong> sustituyendo el valor en la ecuación original.
+  </div>
+
+  <!-- ACTIVIDAD: 6 ECUACIONES PROGRESIVAS -->
+  <div class="actividad">
+    <div class="act-num">Actividad — Resolución progresiva de ecuaciones (6 puntos: 1 pto. c/u) + Verificación (4 puntos)</div>
+    <p style="font-size:10pt; margin-bottom:10px; color:#555;">Resuelve cada ecuación mostrando el procedimiento completo y verifica sustituyendo el resultado.</p>
+
+    <!-- EC 1 -->
+    <div style="display:flex; gap:18px; margin-bottom:10px;">
+      <div style="flex:1; border:1.2px solid #aaa; border-radius:4px; padding:10px;">
+        <p style="font-weight:bold;">Ecuación 1: &nbsp;<span style="font-size:13pt; font-family:monospace;">x + 3 = 8</span></p>
+        <p style="margin-top:6px; font-size:10pt;">Procedimiento:</p>
+        <span class="linea"></span><span class="linea"></span>
+        <p style="font-size:10pt;">x = <span class="linea-resp" style="width:60px;"></span></p>
+        <p style="margin-top:6px; font-size:10pt;">Verificación: <span class="linea-resp" style="width:160px;"></span></p>
+      </div>
+      <div style="flex:1; border:1.2px solid #aaa; border-radius:4px; padding:10px;">
+        <p style="font-weight:bold;">Ecuación 2: &nbsp;<span style="font-size:13pt; font-family:monospace;">x − 5 = 4</span></p>
+        <p style="margin-top:6px; font-size:10pt;">Procedimiento:</p>
+        <span class="linea"></span><span class="linea"></span>
+        <p style="font-size:10pt;">x = <span class="linea-resp" style="width:60px;"></span></p>
+        <p style="margin-top:6px; font-size:10pt;">Verificación: <span class="linea-resp" style="width:160px;"></span></p>
+      </div>
+    </div>
+
+    <!-- EC 3 y 4 -->
+    <div style="display:flex; gap:18px; margin-bottom:10px;">
+      <div style="flex:1; border:1.2px solid #aaa; border-radius:4px; padding:10px;">
+        <p style="font-weight:bold;">Ecuación 3: &nbsp;<span style="font-size:13pt; font-family:monospace;">2x = 14</span></p>
+        <p style="margin-top:6px; font-size:10pt;">Procedimiento:</p>
+        <span class="linea"></span><span class="linea"></span>
+        <p style="font-size:10pt;">x = <span class="linea-resp" style="width:60px;"></span></p>
+        <p style="margin-top:6px; font-size:10pt;">Verificación: <span class="linea-resp" style="width:160px;"></span></p>
+      </div>
+      <div style="flex:1; border:1.2px solid #aaa; border-radius:4px; padding:10px;">
+        <p style="font-weight:bold;">Ecuación 4: &nbsp;<span style="font-size:13pt; font-family:monospace;">4x = 20</span></p>
+        <p style="margin-top:6px; font-size:10pt;">Procedimiento:</p>
+        <span class="linea"></span><span class="linea"></span>
+        <p style="font-size:10pt;">x = <span class="linea-resp" style="width:60px;"></span></p>
+        <p style="margin-top:6px; font-size:10pt;">Verificación: <span class="linea-resp" style="width:160px;"></span></p>
+      </div>
+    </div>
+
+    <!-- EC 5 y 6 (más complejas) -->
+    <div style="display:flex; gap:18px; margin-bottom:10px;">
+      <div style="flex:1; border:1.2px dashed #1e8449; border-radius:4px; padding:10px; background:#f0faf3;">
+        <p style="font-weight:bold; color:#1e8449;">Ecuación 5 ★: &nbsp;<span style="font-size:13pt; font-family:monospace;">x + 9 = 20</span></p>
+        <p style="margin-top:6px; font-size:10pt;">Procedimiento:</p>
+        <span class="linea"></span><span class="linea"></span>
+        <p style="font-size:10pt;">x = <span class="linea-resp" style="width:60px;"></span></p>
+        <p style="margin-top:6px; font-size:10pt;">Verificación: <span class="linea-resp" style="width:160px;"></span></p>
+      </div>
+      <div style="flex:1; border:1.2px dashed #1e8449; border-radius:4px; padding:10px; background:#f0faf3;">
+        <p style="font-weight:bold; color:#1e8449;">Ecuación 6 ★★: &nbsp;<span style="font-size:13pt; font-family:monospace;">3x = 27</span></p>
+        <p style="margin-top:6px; font-size:10pt;">Procedimiento:</p>
+        <span class="linea"></span><span class="linea"></span>
+        <p style="font-size:10pt;">x = <span class="linea-resp" style="width:60px;"></span></p>
+        <p style="margin-top:6px; font-size:10pt;">Verificación: <span class="linea-resp" style="width:160px;"></span></p>
+      </div>
+    </div>
+    <p style="font-size:9.5pt; color:#555; margin-top:4px;">★ Nivel intermedio &nbsp;|&nbsp; ★★ Nivel avanzado</p>
+  </div>
+
+  <div class="slogan">"CAMINEMOS JUNTOS A LA EXCELENCIA"</div>
+</div>
+
+
+<!-- ============================================================ -->
+<!--  FICHA 5 – SEMANA 5 – FASE APLICACIÓN: MODELACIÓN CONTEXTUALIZADA -->
+<!-- ============================================================ -->
+<div class="page">
+  <table class="enc-table">
+    <tr>
+      <td class="enc-logo" rowspan="2">🏫</td>
+      <td class="enc-center">MINISTERIO DE EDUCACIÓN DEL ECUADOR<br/>FICHA DE TRABAJO – CICLO ERCA<br/>Área: Matemática · 8.° E.G.B.</td>
+      <td class="enc-right">Año lectivo<br/>2025 – 2026</td>
+    </tr>
+  </table>
+
+  <div class="puntaje-box">Puntaje: _____ / 10</div>
+  <div class="ficha-titulo fase-E" style="background:#7d3c98;">
+    FICHA N.° 5 · FASE: APLICACIÓN<br/>
+    <span class="semana-badge">Semana 5 · Tema: Aplicación de Ecuaciones en la Vida Diaria</span>
+  </div>
+
+  <table class="datos-alumno">
+    <tr><td class="lbl">Nombre:</td><td colspan="3"><span class="linea-resp" style="width:350px;"></span></td></tr>
+    <tr>
+      <td class="lbl">Fecha:</td><td><span class="linea-resp" style="width:150px;"></span></td>
+      <td class="lbl">Paralelo:</td><td><span class="linea-resp" style="width:80px;"></span></td>
+    </tr>
+  </table>
+
+  <div class="instrucciones">
+    <strong>Proceso de modelación en 4 pasos:</strong><br/>
+    <strong>① Identificar la incógnita</strong> (¿qué se pide?) &nbsp;→&nbsp;
+    <strong>② Plantear la ecuación</strong> (traducir al lenguaje algebraico) &nbsp;→&nbsp;
+    <strong>③ Resolver</strong> (operaciones inversas, principio de equivalencia) &nbsp;→&nbsp;
+    <strong>④ Verificar e interpretar</strong> el resultado en el contexto del problema.
+  </div>
+
+  <!-- PROBLEMA 1 -->
+  <div class="actividad">
+    <div class="act-num">Problema 1 — Situación de compras (5 puntos)</div>
+    <div class="recuadro" style="background:#fdf2e9; border-color:#e67e22;">
+      <em>"Luis fue a la librería y compró 4 cuadernos iguales. Al llegar a la caja, el cajero le dijo que el total era <strong>$12,00</strong>. ¿Cuánto cuesta cada cuaderno?"</em>
+    </div>
+
+    <div class="paso-box" style="margin-top:10px;">
+      <div class="paso-titulo">① Identificar la incógnita:</div>
+      <p style="font-size:10pt;">¿Qué se desconoce? Escríbelo en palabras y asígnale una variable.</p>
+      <span class="linea"></span>
+      <p style="margin-top:4px; font-size:10.5pt;">Sea <strong><em>x</em></strong> = <span class="linea-resp" style="width:300px;"></span></p>
+    </div>
+
+    <div class="paso-box">
+      <div class="paso-titulo">② Plantear la ecuación:</div>
+      <div class="recuadro-eq">_____________________ = _____________________</div>
+    </div>
+
+    <div class="paso-box">
+      <div class="paso-titulo">③ Resolver (muestra el procedimiento completo):</div>
+      <span class="linea"></span><span class="linea"></span><span class="linea"></span>
+      <p style="margin-top:6px; font-size:10.5pt;"><strong>x = </strong><span class="linea-resp" style="width:120px;"></span></p>
+    </div>
+
+    <div class="paso-box">
+      <div class="paso-titulo">④ Verificar e interpretar:</div>
+      <p style="font-size:10pt;">Verificación (sustituye x en la ecuación): <span class="linea-resp" style="width:280px;"></span></p>
+      <p style="font-size:10pt; margin-top:8px;">Interpretación (respuesta completa en palabras):</p>
+      <span class="linea"></span><span class="linea"></span>
+    </div>
+  </div>
+
+  <!-- PROBLEMA 2 -->
+  <div class="actividad">
+    <div class="act-num">Problema 2 — Situación de edades (5 puntos)</div>
+    <div class="recuadro" style="background:#eaf4fb; border-color:#2980b9;">
+      <em>"Sofía tiene cierta edad. Su hermano mayor tiene el doble de su edad más 3 años. Si el hermano tiene <strong>19 años</strong>, ¿cuántos años tiene Sofía?"</em>
+    </div>
+
+    <div class="paso-box" style="margin-top:10px;">
+      <div class="paso-titulo">① Identificar la incógnita:</div>
+      <span class="linea"></span>
+      <p style="margin-top:4px; font-size:10.5pt;">Sea <strong><em>x</em></strong> = <span class="linea-resp" style="width:300px;"></span></p>
+    </div>
+
+    <div class="paso-box">
+      <div class="paso-titulo">② Plantear la ecuación:</div>
+      <div class="recuadro-eq">_____________________ = _____________________</div>
+    </div>
+
+    <div class="paso-box">
+      <div class="paso-titulo">③ Resolver:</div>
+      <span class="linea"></span><span class="linea"></span><span class="linea"></span>
+      <p style="margin-top:6px; font-size:10.5pt;"><strong>x = </strong><span class="linea-resp" style="width:120px;"></span></p>
+    </div>
+
+    <div class="paso-box">
+      <div class="paso-titulo">④ Verificar e interpretar:</div>
+      <p style="font-size:10pt;">Verificación: <span class="linea-resp" style="width:300px;"></span></p>
+      <p style="font-size:10pt; margin-top:8px;">Interpretación (respuesta completa en palabras):</p>
+      <span class="linea"></span><span class="linea"></span>
+    </div>
+  </div>
+
+  <div class="slogan">"CAMINEMOS JUNTOS A LA EXCELENCIA"</div>
+</div>
+
+
+<!-- ============================================================ -->
+<!--  FICHA 6 – PORTAFOLIO: REGISTRO DE SEGUIMIENTO ERCA         -->
+<!-- ============================================================ -->
+<div class="page">
+  <table class="enc-table">
+    <tr>
+      <td class="enc-logo" rowspan="2">🏫</td>
+      <td class="enc-center">MINISTERIO DE EDUCACIÓN DEL ECUADOR<br/>PORTAFOLIO DE SEGUIMIENTO – CICLO ERCA<br/>Área: Matemática · 8.° E.G.B.</td>
+      <td class="enc-right">Año lectivo<br/>2025 – 2026</td>
+    </tr>
+  </table>
+
+  <div class="ficha-titulo" style="background:#1a1a1a;">
+    REGISTRO DE PROGRESO — UNIDAD 1: ECUACIONES<br/>
+    <span class="semana-badge">Portafolio Estudiantil · Ciclo de Aprendizaje ERCA</span>
+  </div>
+
+  <table class="datos-alumno">
+    <tr><td class="lbl">Nombre:</td><td colspan="3"><span class="linea-resp" style="width:350px;"></span></td></tr>
+    <tr>
+      <td class="lbl">Período:</td><td>11 mayo – 12 junio 2026</td>
+      <td class="lbl">Paralelo:</td><td><span class="linea-resp" style="width:80px;"></span></td>
+    </tr>
+  </table>
+
+  <!-- TABLA DE SEGUIMIENTO -->
+  <table class="autoe-table" style="margin-top:10px;">
+    <thead>
+      <tr>
+        <th style="width:14%;">Semana / Fecha</th>
+        <th style="width:22%;">Tema</th>
+        <th style="width:10%; background:#c0392b; color:#fff;">E</th>
+        <th style="width:10%; background:#d68910; color:#fff;">R</th>
+        <th style="width:10%; background:#1f618d; color:#fff;">C</th>
+        <th style="width:10%; background:#1e8449; color:#fff;">A</th>
+        <th style="width:12%;">Ficha entregada</th>
+        <th style="width:12%;">Observaciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Semana 1<br/><em style="font-size:9pt;">11–15 may.</em></td>
+        <td>Introducción a las ecuaciones / Concepto de igualdad</td>
+        <td class="emoji-opt">☐</td><td class="emoji-opt">☐</td><td class="emoji-opt">☐</td><td class="emoji-opt">☐</td>
+        <td style="text-align:center;">☐ Sí &nbsp; ☐ No</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>Semana 2<br/><em style="font-size:9pt;">18–22 may.</em></td>
+        <td>Variables y expresiones algebraicas</td>
+        <td class="emoji-opt">☐</td><td class="emoji-opt">☐</td><td class="emoji-opt">☐</td><td class="emoji-opt">☐</td>
+        <td style="text-align:center;">☐ Sí &nbsp; ☐ No</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>Semana 3<br/><em style="font-size:9pt;">25–29 may.</em></td>
+        <td>Ecuaciones de primer grado — partes y estructura</td>
+        <td class="emoji-opt">☐</td><td class="emoji-opt">☐</td><td class="emoji-opt">☐</td><td class="emoji-opt">☐</td>
+        <td style="text-align:center;">☐ Sí &nbsp; ☐ No</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>Semana 4<br/><em style="font-size:9pt;">1–5 jun.</em></td>
+        <td>Resolución básica de ecuaciones</td>
+        <td class="emoji-opt">☐</td><td class="emoji-opt">☐</td><td class="emoji-opt">☐</td><td class="emoji-opt">☐</td>
+        <td style="text-align:center;">☐ Sí &nbsp; ☐ No</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>Semana 5<br/><em style="font-size:9pt;">8–12 jun.</em></td>
+        <td>Aplicación en la vida diaria — modelación</td>
+        <td class="emoji-opt">☐</td><td class="emoji-opt">☐</td><td class="emoji-opt">☐</td><td class="emoji-opt">☐</td>
+        <td style="text-align:center;">☐ Sí &nbsp; ☐ No</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="font-size:9pt; color:#555; margin-top:4px;">Marca ☑ en cada fase una vez participada. &nbsp;|&nbsp; E = Experiencia &nbsp; R = Reflexión &nbsp; C = Conceptualización &nbsp; A = Aplicación</p>
+
+  <!-- AUTOEVALUACIÓN FINAL -->
+  <div class="act-num" style="margin-top:18px;">Autoevaluación de la Unidad 1</div>
+  <p style="font-size:10pt; margin-bottom:8px;">Reflexiona sobre tu proceso de aprendizaje durante la unidad y responde con honestidad:</p>
+
+  <table class="autoe-table">
+    <thead>
+      <tr>
+        <th style="width:60%; text-align:left; padding-left:10px;">Criterio de autoevaluación</th>
+        <th>😊 Siempre</th>
+        <th>😐 A veces</th>
+        <th>😕 Pocas veces</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td style="padding-left:10px;">Participé activamente en las experiencias concretas de cada semana.</td><td class="emoji-opt">☐</td><td class="emoji-opt">☐</td><td class="emoji-opt">☐</td></tr>
+      <tr><td style="padding-left:10px;">Reflexioné y respondí las preguntas guía de cada sesión.</td><td class="emoji-opt">☐</td><td class="emoji-opt">☐</td><td class="emoji-opt">☐</td></tr>
+      <tr><td style="padding-left:10px;">Comprendí los conceptos matemáticos explicados en clase.</td><td class="emoji-opt">☐</td><td class="emoji-opt">☐</td><td class="emoji-opt">☐</td></tr>
+      <tr><td style="padding-left:10px;">Completé y entregué todas las fichas de aplicación.</td><td class="emoji-opt">☐</td><td class="emoji-opt">☐</td><td class="emoji-opt">☐</td></tr>
+      <tr><td style="padding-left:10px;">Pude resolver ecuaciones y aplicarlas a problemas reales.</td><td class="emoji-opt">☐</td><td class="emoji-opt">☐</td><td class="emoji-opt">☐</td></tr>
+    </tbody>
+  </table>
+
+  <p style="font-weight:bold; margin-top:14px; font-size:10.5pt;">¿Qué fue lo más difícil de la unidad? ¿Cómo lo superaste?</p>
+  <span class="linea"></span><span class="linea"></span>
+
+  <p style="font-weight:bold; margin-top:10px; font-size:10.5pt;">¿En qué situación de tu vida diaria podrías usar lo que aprendiste sobre ecuaciones?</p>
+  <span class="linea"></span><span class="linea"></span>
+
+  <!-- CALIFICACIÓN DOCENTE -->
+  <div style="border:1.5px solid #333; border-radius:4px; padding:10px 16px; margin-top:18px; display:flex; gap:20px; align-items:center;">
+    <div style="flex:2; font-size:10.5pt;"><strong>Calificación del portafolio:</strong> ______ / 10 &nbsp;&nbsp;&nbsp; <strong>Fecha de revisión:</strong> _______________</div>
+    <div style="flex:1; font-size:10pt; text-align:center;"><strong>Observaciones del docente:</strong><br/><span class="linea"></span><span class="linea"></span></div>
+  </div>
+
+  <div class="slogan">"CAMINEMOS JUNTOS A LA EXCELENCIA"</div>
+</div>
+
+</body>
+</html>
